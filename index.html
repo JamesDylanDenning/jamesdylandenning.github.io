@@ -1,281 +1,274 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="description" content="A webpage portfolio focused on sharing my accomplishments and skills as I prgress through my IT career.">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>James Dylan Denning's Portfolio</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="icon" href="img/faviconportfolio.png" type="image/png">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="James Dylan Denning — Network Specialist focused on enterprise networking, infrastructure, security, and automation.">
+  <meta name="theme-color" content="#f8f8f4">
+  <title>Dylan Denning · Network Infrastructure &amp; Automation</title>
+  <link rel="icon" href="img/faviconportfolio.png" type="image/png">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8f8f4;
+      --surface: #fff;
+      --ink: #202824;
+      --muted: #5d6862;
+      --accent: #215d4a;
+      --edge: #dce2db;
+      --soft: #e9f0ea;
+      --radius: 18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-underline-offset: 4px; }
+    a:hover { color: #133f31; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 4px; }
+    .wrap { max-width: 1100px; width: calc(100% - 96px); margin: 0 auto; }
+    .skip { position: absolute; top: -100px; left: 16px; background: var(--surface); padding: 12px; z-index: 10; }
+    .skip:focus { top: 12px; }
+    header { border-bottom: 1px solid var(--edge); }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 84px; gap: 28px; }
+    .brand { color: var(--ink); text-decoration: none; font-weight: 750; letter-spacing: -.035em; font-size: 20px; white-space: nowrap; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: clamp(14px, 3vw, 32px); flex-wrap: wrap; }
+    nav a { color: var(--muted); font-size: 14px; font-weight: 550; text-decoration: none; }
+    nav a:hover { color: var(--accent); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 285px); align-items: center; gap: clamp(28px, 7vw, 104px); padding: 90px 0 76px; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .13em; margin: 0 0 17px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-weight: 730; font-size: clamp(48px, 7vw, 88px); line-height: 1.02; letter-spacing: -.067em; margin: 0 0 24px; }
+    .lead { font-size: clamp(20px, 2.5vw, 25px); line-height: 1.4; letter-spacing: -.03em; font-weight: 520; margin-bottom: 18px; }
+    .intro { color: var(--muted); max-width: 560px; margin-bottom: 29px; font-size: 17px; }
+    .portrait { margin: 0; width: 100%; max-width: 285px; justify-self: end; }
+    .portrait img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 35%; border-radius: var(--radius); background: var(--soft); border: 1px solid var(--edge); }
+    .portrait figcaption { color: var(--muted); font-size: 13px; margin-top: 10px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 10px; padding: 12px 19px; color: var(--ink); border: 1px solid var(--edge); border-radius: 9px; text-decoration: none; font-weight: 650; font-size: 14px; transition: background .18s, border-color .18s, transform .18s; }
+    .button:hover { background: var(--soft); color: var(--ink); border-color: #b9c9be; transform: translateY(-1px); }
+    .button.primary { color: white; border-color: var(--accent); background: var(--accent); }
+    .button.primary:hover { background: #174837; color: white; }
+    .arrow { font-size: 1.1em; line-height: 1; }
+    .section { border-top: 1px solid var(--edge); padding: 46px 0 52px; display: grid; grid-template-columns: minmax(130px, 210px) minmax(0, 1fr); gap: 36px; }
+    h2 { font-size: 24px; line-height: 1.25; letter-spacing: -.045em; margin-bottom: 0; font-weight: 700; }
+    h3 { font-size: 18px; letter-spacing: -.025em; line-height: 1.4; margin: 0 0 5px; }
+    .meta { font-size: 14px; color: var(--muted); margin: 0; }
+    .experience-list { display: grid; gap: 26px; }
+    .experience-list article + article { border-top: 1px solid var(--edge); padding-top: 26px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px 28px; }
+    .skill-grid article h3 { font-size: 16px; }
+    .skill-grid article p { margin: 0; color: var(--muted); font-size: 14px; }
+    .ongoing { font-size: 14px; color: var(--muted); margin: 20px 0 0; }
+    .entry-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px 24px; }
+    .date { color: var(--muted); font-size: 13px; font-weight: 550; white-space: nowrap; padding-top: 3px; }
+    .description { margin: 15px 0 12px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 16px 0 0; list-style: none; }
+    .tags li { padding: 4px 10px; border-radius: 5px; background: var(--soft); color: #335e4d; font-size: 12px; font-weight: 600; }
+    .detail-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 650; text-decoration: none; }
+    .detail-link:hover { text-decoration: underline; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .project { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius); padding: 24px; }
+    .project .type { color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 16px; }
+    .project p { color: var(--muted); font-size: 14px; margin: 7px 0 20px; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: auto; }
+    .project .tags { margin: 0 0 20px; }
+    .credentials { display: grid; gap: 0; }
+    .credential { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--edge); }
+    .credential:first-child { padding-top: 0; }
+    .credential:last-child { border: 0; padding-bottom: 0; }
+    .credential h3 { font-size: 16px; }
+    .credential .detail-link { white-space: nowrap; }
+    .honors { margin: 12px 0 0; padding-left: 19px; color: var(--muted); }
+    .honors li + li { margin-top: 4px; }
+    .contact { padding: 38px; background: var(--soft); border: 1px solid #d7e4db; border-radius: var(--radius); margin: 12px 0 60px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .contact h2 { margin-bottom: 8px; font-size: 28px; }
+    .contact p { margin-bottom: 0; color: var(--muted); }
+    .contact .actions { justify-content: flex-end; }
+    footer { border-top: 1px solid var(--edge); color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 12px; padding: 22px 0; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .wrap { width: calc(100% - 56px); }
+      .hero { padding: 64px 0 50px; grid-template-columns: minmax(0, 1fr) minmax(170px, 220px); gap: 28px; }
+      .section { grid-template-columns: minmax(110px,145px) minmax(0,1fr); gap: 24px; }
+      .projects { grid-template-columns: 1fr; }
+      .contact { padding: 28px; align-items: flex-start; flex-direction: column; }
+      .contact .actions { justify-content: flex-start; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 40px); }
+      .nav { min-height: auto; flex-direction: column; align-items: flex-start; gap: 13px; padding: 18px 0; }
+      nav { gap: 9px 18px; }
+      .hero { padding: 42px 0; grid-template-columns: 1fr; gap: 30px; }
+      .portrait { max-width: 170px; justify-self: start; }
+      .portrait img { aspect-ratio: 1; }
+      h1 { font-size: clamp(46px, 11vw, 66px); }
+      .section { grid-template-columns: 1fr; gap: 22px; padding: 32px 0; }
+      .skill-grid { grid-template-columns: 1fr; }
+      .entry-header { flex-direction: column; gap: 5px; }
+      .credential { align-items: start; }
+      .contact { padding: 23px; margin-bottom: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
 </head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRRQ1QJNKH"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-HRRQ1QJNKH');
-</script>
-
 <body>
-
-    
-    <div id="welcome" class="section">
-        <div class="section-title">
-            <h1>Welcome</h1>
-        </div>
-        <div class="hidden-content">
-            <h2>James 'Dylan' Denning's<br>portfolio webpage</h2>
-                <p>I'm pleased to share my personal portfolio, highlighting my accomplishments and projects across my educational journey and IT career.</p>
-        </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#main">dylan<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-    
-    <div id="skills" class="section">
-        <div class="section-title">
-            <h1>Skills</h1>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">Network Specialist · Columbia, SC</p>
+        <h1 id="intro-title">Dylan Denning<span style="color:var(--accent)">.</span></h1>
+        <p class="lead">Enterprise networking, security &amp; automation.</p>
+        <p class="intro">I'm a Network Specialist at AllSouth Federal Credit Union with a background in network engineering, IT infrastructure, and systems automation. I focus on building reliable networks, modernizing infrastructure, and making technology work more efficiently.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore my work <span aria-hidden="true" class="arrow">↓</span></a>
+          <a class="button" href="https://www.linkedin.com/in/dylan-denning-a67939232/">LinkedIn <span aria-hidden="true" class="arrow">↗</span></a>
+          <a class="button" href="https://github.com/JamesDylanDenning">GitHub <span aria-hidden="true" class="arrow">↗</span></a>
         </div>
-        <div class="hidden-content">
+      </div>
+      <figure class="portrait">
+        <img src="img/headshot.jpg" alt="Portrait of Dylan Denning" width="285" height="356" fetchpriority="high">
+        <figcaption>Columbia, South Carolina</figcaption>
+      </figure>
+    </section>
 
-            <!-- Card 4 CCNA-->
-            <div class="card">
-                <img src="img/ciscoCCNAlogo.png" alt="Project Image">
-                <div class="card-content">
-                    <h2>CCNA Certification</h2>
-                        <p>July 2024</p>
-                </div>
-                <div class="card-overlay">
-                    <h2>CCNA</h2>
-                    <p>
-                        Technical Certification that Cisco offers for early-career networking professionals.                         
-                    </p>
-                    <div class="card-links">
-                        <a href="pdf/CCNA certificate.pdf">Certificate PDF</a>
-                        <a href="https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html#tabs-35d568e0ff-item-194f491212-tab">CCNA overview</a>
-                    </div>
-                </div>
-            </div>
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <div class="experience-list">
+        <article>
+          <div class="entry-header">
+            <div><h3>Network Specialist</h3><p class="meta">AllSouth Federal Credit Union</p></div>
+            <span class="date">Aug 2026 – Present</span>
+          </div>
+          <p class="description">Engineer and maintain enterprise LAN and WAN infrastructure, administer physical and virtual systems, and implement infrastructure automation and DevOps initiatives. Support network reliability, asset lifecycle management, and data center operations.</p>
+          <ul class="tags" aria-label="Skills"><li>Network engineering</li><li>Infrastructure automation</li><li>Systems administration</li><li>DCIM</li></ul>
+        </article>
+        <article>
+          <div class="entry-header">
+            <div><h3>IT Support Specialist II</h3><p class="meta">AllSouth Federal Credit Union</p></div>
+            <span class="date">Aug 2024 – Aug 2026</span>
+          </div>
+          <p class="description">Supported enterprise routing and switching migrations, Meraki and SD-WAN implementations, and VoIP modernization. Managed the network circuit lifecycle, advanced troubleshooting, vendor coordination, and proactive infrastructure monitoring.</p>
+          <ul class="tags" aria-label="Skills"><li>Cisco</li><li>Meraki</li><li>SD-WAN</li><li>PRTG</li></ul>
+        </article>
+        <article>
+          <div class="entry-header">
+            <div><h3>Network Firewall Automation Project Manager</h3><p class="meta">University of South Carolina · Department of Information Technology</p></div>
+            <span class="date">Dec 2024 – May 2025</span>
+          </div>
+          <p class="description">Led an automated firewall rule workflow project, combining network security, infrastructure automation, technical documentation, and Agile planning. Managed project scope and timelines and communicated progress to technical and nontechnical stakeholders.</p>
+          <ul class="tags" aria-label="Skills"><li>Python</li><li>Ansible</li><li>GitHub Actions</li><li>Agile</li></ul>
+        </article>
+        <article>
+          <div class="entry-header">
+            <div><h3>IT Network Services Intern</h3><p class="meta">South Carolina Department of Transportation</p></div>
+            <span class="date">May – Aug 2024</span>
+          </div>
+          <p class="description">Contributed 500+ internship hours to LAN, WAN, and data center projects. Assisted with enterprise network monitoring, troubleshooting, documentation, and statewide equipment refresh initiatives across 300+ locations.</p>
+          <a class="detail-link" href="pdf/ITEC%20495%20-%20Think%20It%20Through.pdf">Internship presentation <span aria-hidden="true">↗</span></a>
+          <ul class="tags" aria-label="Skills"><li>Cisco</li><li>SolarWinds</li><li>iDRAC9</li></ul>
+        </article>
+        <article>
+          <div class="entry-header">
+            <div><h3>IT Service Desk Technician</h3><p class="meta">University of South Carolina · Department of Information Technology</p></div>
+            <span class="date">Oct 2023 – May 2024</span>
+          </div>
+          <p class="description">Provided Tier 1 hardware and software support, resolved technical incidents, escalated complex issues, and created knowledge base articles to improve support efficiency.</p>
+        </article>
+      </div>
+    </section>
 
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected work</h2>
+      <div class="projects">
+        <article class="project">
+          <p class="type">Network automation</p>
+          <h3>Firewall Rule Automation</h3>
+          <p>Designed an automated firewall rule workflow for the University of South Carolina Department of IT. Led the project from requirements and documentation through implementation, integrating automation and version control.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>Ansible</li><li>GitHub Actions</li><li>Fortinet</li></ul>
+        </article>
+        <article class="project">
+          <p class="type">Software development</p>
+          <h3>Financial Data Parser</h3>
+          <p>Built a Java desktop application for an accounting team to automate financial text-file processing and consolidate data. The project saved an estimated 5–10 hours of manual work each month.</p>
+          <ul class="tags" aria-label="Technologies"><li>Java</li><li>Swing</li><li>File processing</li></ul>
+          <div class="project-links">
+            <a class="detail-link" href="https://github.com/JamesDylanDenning/Java-Txt-data-parser">Source code <span aria-hidden="true">↗</span></a>
+            <a class="detail-link" href="pdf/Javareference.pdf">Reference letter <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-            <!-- Card CompTIA A+ -->
-            <div class="card">
-                <img src="img/ComTIA-A.jpg" alt="Project Image">
-                <div class="card-content">
-                    <h2>CompTIA A+ Certified</h2>
-                    <p>July 2023.</p>
-                </div>
-                <div class="card-overlay">
-                    <h2>Comptia A+</h2>
-                    <p>
-                        The CompTIA A+ exam is a globally recognized certification...
-                        
-                    </p>
-                    <div class="card-links">
-                        <a href="pdf/ComptiaCertpdf.pdf" target="_blank">Certificate PDF</a>
-                        <a href="https://www.comptia.org/certifications/a">CompTIA A+ info</a>
-                        
-                    </div>
-                </div>
-            </div>
-    <!-- Card Java Project -->
-            <div class="card">
-                <img src="img/Java.png" alt="Project Image">
-                <div class="card-content">
-                    <h2>Java Project</h2>
-                    <p> Inhouse Java application I built for small accounting team in Columbia.
-                    </p>
-                </div>
-                <div class="card-overlay">
-                    <h2>Github</h2>
-                    <p>
-                        Linked below is my Java project on Github.                         
-                    </p>
-                    <div class="card-links">
-                        <a href="pdf/Javareference.pdf">Reference Letter</a>
-                        <a href="https://github.com/JamesDylanDenning/Java-Txt-data-parser">Link to project</a>
-                    </div>
-                </div>
-            </div>
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical skills</h2>
+      <div class="skill-grid">
+        <article><h3>Enterprise networking</h3><p>LAN/WAN, VLANs, WLANs, TCP/IP, STP, OSPF, BGP, VPN, NAT, DHCP, SD-WAN</p></article>
+        <article><h3>Network infrastructure</h3><p>Cisco IOS/XE, Meraki, Cisco Collaboration, PRTG, SolarWinds, Wireshark, circuit lifecycle management</p></article>
+        <article><h3>Network security</h3><p>Cisco ISE, Cisco Secure Access, ASA/Firepower, Fortinet, firewall automation</p></article>
+        <article><h3>Systems &amp; automation</h3><p>Windows Server, Linux, Python, Ansible, GitHub Actions, PowerShell, Entra ID, vSphere, NetBox</p></article>
+        <article><h3>Project &amp; vendor management</h3><p>Network implementations, Agile planning, stakeholder communication, carrier and vendor coordination</p></article>
+        <article><h3>Technical support</h3><p>Troubleshooting, incident escalation, system documentation, and customer communication</p></article>
+      </div>
+    </section>
 
+    <section class="section" id="certifications" aria-labelledby="cert-title">
+      <h2 id="cert-title">Certifications</h2>
+      <div class="credentials">
+        <article class="credential">
+          <div><h3>Cisco Certified Network Associate (CCNA)</h3><p class="meta">Cisco · Earned June 2024 · 200-301</p></div>
+          <a class="detail-link" href="pdf/CCNA%20certificate.pdf">Certificate <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="credential">
+          <div><h3>CompTIA A+</h3><p class="meta">CompTIA · Earned July 2023 · 220-1101 &amp; 220-1102</p></div>
+          <a class="detail-link" href="pdf/ComptiaCertpdf.pdf">Certificate <span aria-hidden="true">↗</span></a>
+        </article>
+        <p class="ongoing"><strong>Currently studying:</strong> CCNP Enterprise (ENCOR/ENARSI), CCNA Automation, and CompTIA Security+.</p>
+      </div>
+    </section>
 
-          
-
-            <!-- Card GitHub Repo -->
-            <div class="card">
-                <img src="img/GitHub-Logo.png" alt="Project Image">
-                <div class="card-content">
-                    <h2>GitHub Repo</h2>
-                    <p>Website code</p>
-                </div>
-                <div class="card-overlay">
-                    <h2>Github Repo</h2>
-                    <p>
-                        GitHub that allows developers to track and manage their work...
-                        
-                    </p>
-                    <div class="card-links">
-                        <a href="https://github.com/JamesDylanDenning?tab=repositories">My Repo</a>
-                    </div>
-                </div>
-            </div>
-        
-
-              <!-- DOT Internship Card-->    
-              <div class="card">
-                <img src="img/SCDOTlogo.jpg" alt="Project Image">
-                <div class="card-content">
-                    <h2><a href="pdf/ITEC 495 - Think It Through.pdf ">SCDOT Professional Internship</a></h2>
-                    <p>Please see this presentation about SCDOT's 2024 Summer Internship Program</p>
-                </div>
-            </div>
-
-
-            
-            
-
-
-         <!-- Card  Python-->
-
-            <!--
-            <div class="card">
-                <img src="img/python.png" alt="Project Image">
-                <div class="card-content">
-                    <h2>Studying for: <a href="https://www.python.org/">Python</a></h2>
-                    <p>Python is essential in computer networking for its ability to automate routine tasks, manage network devices, and analyze data, streamlining network operations and enhancing efficiency.</p>
-                </div>
-            </div>
-            -->
-
-        <!-- Sec Plus Card-->
-            <div class="card">
-                <img src="img/comptia-sec-certification.png" alt="Project Image">
-                <div class="card-content">
-                    <h2>Studying for: <a href="https://www.comptia.org/certifications/security">Sec+</a></h2>
-                    <p>Python is essential in computer networking for its ability to automate routine tasks, manage network devices, and analyze data, streamlining network operations and enhancing efficiency.</p>
-                </div>
-            </div>
-
-        <!-- CCNP Card-->    
-            <div class="card">
-                <img src="img/ciscoCCNP.jpg" alt="Project Image">
-                <div class="card-content">
-                    <h2>Studying for: <a href="https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccnp-enterprise/index.html">CCNP Enterprise</a></h2>
-                    <p>Demonstrate your expertise in enterprise infrastructure, assurance, security, and more.</p>
-                </div>
-            </div>
-        
-
+    <section class="section" id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <article>
+        <div class="entry-header">
+          <div><h3>University of South Carolina</h3><p class="meta">B.S. in Integrated Information Technology</p><p class="meta">Molinaroli College of Engineering and Computing</p></div>
+          <span class="date">May 2025</span>
         </div>
-    </div>
-    
-    
-    <div id="education" class="section">
-        <div class="section-title">
-            <h1>Education</h1>
-        </div>        
-        <div class="hidden-content">
-            <!-- School Details -->
-            <div class="details-box">
-            
-                <h2>School Details</h2>
-                <a href="https://sc.edu/"><img src="img/USClogo.png" alt="USC logo" title="Go to University of South Carolina webpage"></a>
-                <p>University of South Carolina</p>
-                <p>Columbia, SC | May 2025</p>
-                <p>Bachelor of Science Molinaroli College of Engineering and Computing<br> <a href="https://www.sc.edu/study/colleges_schools/engineering_and_computing/academics/undergraduate_programs/integrated_information_technology/index.php">Integrated Information Technology</a></p>
-                <p>GPA- 3.892</p>
-            </div>
-            <hr class="details-divider">
+        <ul class="honors">
+          <li>GPA: 3.892</li>
+          <li>Three-time President's List and three-time Dean's List recipient</li>
+          <li>South Carolina LIFE Scholarship</li>
+        </ul>
+      </article>
+    </section>
 
-            <!-- School Accomplishments -->
-            <div class="details-box">
-                <h2>School Accomplishments</h2>
-                <p>South Carolina LIFE Scholarship</p>
-                <p>3-time College of Engineering and Computing <a href="pdf/Denning, J. D. Spring 2023 President's List.pdf" target="_blank">President's List recipient  </a> </p>
-                <p>3-time College of Engineering and Computing Dean's List recipient</p>
-                <p>USC National Honors Society nominee</p>
-            </div>
-
-
-        </div>
-    </div>
-    
-    <div id="contact" class="section">
-        <div class="section-title">
-            <h1>Contact</h1>
-        </div>        
-        <div class="hidden-content">
-            <!-- Contact Info -->
-            <div class="contact-me">
-                <p>Contact me</p>
-                <p>(803) 497-7816</p>
-                <p2>Dylan@JamesDylanDenning.com</p2>
-            </div>
-            <!-- Profile Picture -->
-            <div class="profile-picture">
-                <img src="img/headshot.jpg" alt="Your Name">
-            </div>
-            <!-- Social Media Links -->
-            <div class="socials-logos">
-                <a href="https://www.linkedin.com/in/dylan-denning-a67939232/" target="_blank" class="tooltip">
-                  <img src="img/linkedin.png" alt="Linked In Icon">
-                  <span class="tooltiptext">Go to my LinkedIn</span>
-                </a>
-                <a href="mailto:dylan@jamesdylandenning.com" target="_blank" class="tooltip">
-                  <img src="img/outlookicon.png" alt="Email Icon">
-                  <span class="tooltiptext">Send Email</span>
-                </a>
-              </div>
-        </div>
-    </div>
-
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div><h2 id="contact-title">Let's connect.</h2><p>Get in touch about technology, projects, or professional opportunities.</p></div>
+      <div class="actions">
+        <a class="button primary" href="mailto:dylan@jamesdylandenning.com">Email me <span aria-hidden="true" class="arrow">↗</span></a>
+        <a class="button" href="https://www.linkedin.com/in/dylan-denning-a67939232/">LinkedIn <span aria-hidden="true" class="arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner"><span>© James Dylan Denning</span><a href="#main">Back to top ↑</a></div>
+  </footer>
 </body>
-
-<script>
-// Step 1: Toggle the visibility of .hidden-content when .section is clicked
-document.querySelectorAll('.section').forEach(function(section) {
-    section.addEventListener('click', function(event) {
-        // Prevent the click from being propagated to the document
-        event.stopPropagation();
-
-        const content = this.querySelector('.hidden-content');
-
-        // Step 4: Hide all other .hidden-content divs
-        document.querySelectorAll('.hidden-content').forEach(function(innerContent) {
-            if (innerContent !== content) { // Don't hide the current section's content
-                innerContent.style.opacity = "0";
-                setTimeout(() => {
-                    innerContent.style.display = "none";
-                }, 300);
-            }
-        });
-
-        // Toggle the visibility of the current .hidden-content
-        if (content.style.display === "none" || content.style.display === "") {
-            content.style.display = "block";
-            setTimeout(() => {
-                content.style.opacity = "1";
-            }, 50);
-        } else {
-            content.style.opacity = "0";
-            setTimeout(() => {
-                content.style.display = "none";
-            }, 300);
-        }
-    });
-});
-
-// Step 2: Close .hidden-content when clicking outside
-document.addEventListener('click', function() {
-    document.querySelectorAll('.hidden-content').forEach(function(content) {
-        content.style.opacity = "0";
-        setTimeout(() => {
-            content.style.display = "none";
-        }, 300);
-    });
-});
-
-
-</script>
-
 </html>
